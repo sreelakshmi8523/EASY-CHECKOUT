@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC-Pay | QR & Card Gateway</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="payment-box">
+            <div class="logo">💻 PC-Pay</div>
+            <p class="subtitle">Secure Educational Gateway</p>
+            
+            <div class="order-info">
+                <strong>Order:</strong> PC Parts Bundle <br>
+                <strong>Total:</strong> $1,499.00
+            </div>
+
+            <div class="tab-menu">
+                <button onclick="switchTab('card')" id="tab-card" class="active-tab">Card</button>
+                <button onclick="switchTab('qr')" id="tab-qr">QR Scan</button>
+            </div>
+
+            <div id="card-section">
+                <input type="text" id="card-name" placeholder="Cardholder Name">
+                <input type="text" id="card-number" placeholder="Card Number" maxlength="19">
+                <div class="row">
+                    <input type="text" placeholder="MM/YY" maxlength="5">
+                    <input type="password" placeholder="CVV" maxlength="3">
+                </div>
+                <button onclick="processPayment()">Pay Now</button>
+            </div>
+
+            <div id="qr-section" class="hidden">
+                <div id="reader" style="width: 100%;"></div>
+                <p class="small-text">Point camera at the PC-Pay QR code</p>
+            </div>
+
+            <div id="loader-container" class="hidden">
+                <div class="spinner"></div>
+                <p id="status-text">Verifying...</p>
+            </div>
+
+            <div id="success-screen" class="hidden">
+                <div class="success-icon">✅</div>
+                <h3>Payment Success!</h3>
+                <p>Order #PC-9928 Confirmed.</p>
+                <button onclick="location.reload()" class="btn-dark">Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
